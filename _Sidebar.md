@@ -3,7 +3,6 @@
   * [HW and SW specs](https://github.com/outflanknl/RedELK/wiki/HW-and-SW-specs)
   * [Supported red team tools](https://github.com/outflanknl/RedELK/wiki/Supported-systems)
 * [Installation](https://github.com/outflanknl/RedELK/wiki/Installation)
-  * [Pre-install checks](https://github.com/outflanknl/RedELK/wiki/Pre-install-checks)
   * [Generating keys and packages ](https://github.com/outflanknl/RedELK/wiki/Generating-keys-and-packages)
   * [Redirector installation](https://github.com/outflanknl/RedELK/wiki/Redirector-installation)
   * [Teamserver installation](https://github.com/outflanknl/RedELK/wiki/Teamserver-installation)
