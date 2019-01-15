@@ -5,7 +5,7 @@ Run: `install-redir.sh $FilebeatID $ScenarioName $IP/DNS:PORT`
  - $ScenarioName is the name of the attack scenario this redirector is
    used for.
  - $IP/DNS:PORT is the IP or DNS name and port where filebeat
-   logs are shipped to.
+   logs are shipped to, this would be the IP/DNS of your RedELK server. Even if you use the default port (TCP/5044) you need to provide this as a parameter.
 
 This script will set the timezone (default Europe/Amsterdam), install filebeat and dependencies, install required certificates, adjust the filebeat configuration and start filebeat.
 
