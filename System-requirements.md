@@ -5,7 +5,7 @@ The footprint on the redirectors as well as the teamservers is insignificant. Th
 
 For the main RedELK server we recommend at least dual core and at least 8GB ram. Also very important: the RedELK server needs to have a TCP port reachable for the redirs and teamservers.
 
-# Supported tech and requirements #
+##Supported red team tools##
 
 RedELK currently supports:
 - Cobalt Strike teamservers
