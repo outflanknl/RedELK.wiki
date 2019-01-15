@@ -1,0 +1,7 @@
+Copy and extract teamservers.tgz on your Cobalt Strike teamserver as part of your red team infra deployment procedures.
+Run: `install-teamserver.sh $FilebeatID $ScenarioName $IP/DNS:PORT`
+- $FilebeatID is the identifier of this teamserver within filebeat.
+- $ScenarioName is the name of the attack scenario this teamserver is used for.
+- $IP/DNS:PORT is the IP or DNS name and port where filebeat logs are shipped to, this would be the IP/DNS of your RedELK server. Even if you use the default port (TCP/5044) you need to provide this as a parameter.
+
+This script will warn if filebeat is already installed (important as ELK and filebeat sometimes are very picky about having equal versions), set the timezone (default Europe/Amsterdam), install filebeat and dependencies, install required certificates, adjust the filebeat configuration, start filebeat, create a local user 'scponly' and limit that user to SSH key-based auth via scp/sftp/rsync.
