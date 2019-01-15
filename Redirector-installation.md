@@ -26,7 +26,7 @@ capture request header User-Agent len 512
 ## Example HAProxy config file ##
 The config below is a working example for HAProxy. This works with the default Cobalt Strike profile.
 
-`global
+```global
   log 127.0.0.1 local2 debug
   maxconn 2000
   user haproxy
@@ -43,4 +43,4 @@ defaults
   timeout client  10000
   timeout server  10000
   log-format frontend:%f/%H/%fi:%fp\ backend:%b\ client:%ci:%cp\ GMT:%T\ useragent:%[capture.req.hdr(1)]\ body:%[capture.req.hdr(0)]\ request:%r
-`
+```
