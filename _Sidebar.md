@@ -1,7 +1,7 @@
 * [Introduction](https://github.com/outflanknl/RedELK/wiki)
 * [System requirements](https://github.com/outflanknl/RedELK/wiki/System-requirements)
   * [HW and SW specs](https://github.com/outflanknl/RedELK/wiki/HW-and-SW-specs)
-  * [Supported systems](https://github.com/outflanknl/RedELK/wiki/Supported-systems)
+  * [Supported red team tools](https://github.com/outflanknl/RedELK/wiki/Supported-systems)
 * [Installation](https://github.com/outflanknl/RedELK/wiki/Installation)
   * [Pre-install checks](https://github.com/outflanknl/RedELK/wiki/Pre-install-checks)
   * [Generating keys and packages ](https://github.com/outflanknl/RedELK/wiki/Generating-keys-and-packages)
