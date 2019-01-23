@@ -7,7 +7,7 @@ Run: `install-redir.sh $FilebeatID $ScenarioName $IP/DNS:PORT`
  - $IP/DNS:PORT is the IP or DNS name and port where filebeat
    logs are shipped to, this would be the IP/DNS of your RedELK server. Even if you use the default port (TCP/5044) you need to provide this as a parameter.
 
-This script will set the timezone (default Europe/Amsterdam), install filebeat and dependencies, install required certificates, adjust the filebeat configuration and start filebeat.
+This script will set the timezone (default Europe/Amsterdam but you can change this inside the script), install filebeat and dependencies, install required certificates, adjust the filebeat configuration and start filebeat.
 
 # HAProxy specifics #
 RedELK requires a modification to the default haproxy configuration in order to log more details.
