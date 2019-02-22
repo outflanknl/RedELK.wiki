@@ -1,4 +1,4 @@
-**CURRENTLY ONLY SUPPORT FOR HAPORXY SERVERS**
+**CURRENTLY ONLY SUPPORT FOR HAPROXY SERVERS**
 
 Copy and extract redirs.tgz on your redirector as part of your red team infra deployment procedures.
 Run: `install-redir.sh $FilebeatID $ScenarioName $IP/DNS:PORT`
