@@ -43,7 +43,7 @@ RedELK comes with an easy way of looking at all the screenshots that were made f
 
 **Keystrokes**
 
-Just as with screenshots, its very handy to have an easy overview of all keystrokes. This search gives you the first lines of cententi, as well as again an hyperlink to the full keystrokes log file.
+Just as with screenshots, its very handy to have an easy overview of all keystrokes. This search gives you the first lines of content, as well as again an hyperlink to the full keystrokes log file.
 
 ![](https://github.com/outflanknl/RedELK/blob/master/images/redelk_keystrokes.jpg)
 
