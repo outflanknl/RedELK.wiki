@@ -1,3 +1,14 @@
+## Recommendations ##
+Its very much recommended to nuke and reinstall your red team infrastructure per engagement. Of course you already know this, but it can't hurt to re-state this.
+
+This means that we highly recommend to:
+* Create and destroy a RedELK installation per engagement. RedELK does allow you to define different attack scenario names within a single engagement.
+* Install redirector, teamserver and RedELK components on different systems. You don't want to mix these functionalities.
+* At the start of your red team engagement, deploy new systems used as redirectors, teamservers and as RedELK server.
+* The installation scripts bundled with RedELK are only tested on new (vanilla) systems.
+* The installation scripts bundled with RedELK are not intended to upgrade RedELK. Want a newer version of RedELK: nuke your system, git clone latest release and perform a new installation.
+
+
 ## HW and SW specs
 The main RedELK component needs to be installed on a dedicated system. Ubuntu 16.04 and 18.04 were tested for this. If you are using a non-APT based Linux system the install script will fail 100% sure.
 
