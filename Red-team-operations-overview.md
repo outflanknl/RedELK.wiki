@@ -27,9 +27,9 @@ When selecting the search 'TimelineOverview' you are presented with an easy to u
 
 ![](https://github.com/outflanknl/RedELK/blob/master/images/redelk_timeline.jpg)
 
-You can modify this search to your liking. Also, because its elasticsearch, you can search all the data in this index using the search bar.
+You can modify this search to your liking. Also, because it is elasticsearch, you can search all the data in this index using the search bar.
 
-Clicking on the details of a record will show you the full details. An important field for usability is the *beaconlogfile* field. This field is an hyperlink, linking to the full beacon log file this record is from. Its allows you to look at the beacon transcript in a bigger windows and use CTRL+F within it.
+Clicking on the details of a record will show you the full details. An important field for usability is the *beaconlogfile* field. This field is an hyperlink, linking to the full beacon log file this record is from. It allows you to look at the beacon transcript in a bigger windows and use CTRL+F within it.
 
 ![](https://github.com/outflanknl/RedELK/blob/master/images/redelk_timeline_details.jpg)
 
@@ -43,7 +43,7 @@ RedELK comes with an easy way of looking at all the screenshots that were made f
 
 **Keystrokes**
 
-Just as with screenshots, its very handy to have an easy overview of all keystrokes. This search gives you the first lines of content, as well as again an hyperlink to the full keystrokes log file.
+Just as with screenshots, it's very handy to have an easy overview of all keystrokes. This search gives you the first lines of content, as well as again an hyperlink to the full keystrokes log file.
 
 ![](https://github.com/outflanknl/RedELK/blob/master/images/redelk_keystrokes.jpg)
 
@@ -55,3 +55,11 @@ To get a quick list of all IOCs, RedELK comes with an easy overview. Just use th
 ![](https://github.com/outflanknl/RedELK/blob/master/images/redelk_IOC.jpg)
 
 You can quickly export this list by hitting the 'Reporting' button in the top bar to generate a CSV of this exact view.
+
+**Downloads**
+
+RedELK comes with an easy way of looking at every file that was downloaded during the red team operation. You can find this using the 'Downloads' search. You now get a list of all downloaded files, including all relevant meta data, and this is all searchable. 
+But more importantly, you also have the ability to download the actual file directly from your web browser. As RedELK gathers all data from every teamserver, this means that you have all the downloaded files from every teamserver in the entire operation. No more need to use your Cobalt Strike client to login (and sync) to every teamserver.
+
+![](https://github.com/outflanknl/RedELK/blob/master/images/redelk_downloads.jpg)
+
