@@ -1,8 +1,8 @@
 ## Recommendations ##
-Its very much recommended to nuke and reinstall your red team infrastructure per engagement. Of course you already know this, but it can't hurt to re-state this.
+It is very much recommended to destroy and reinstall your red team infrastructure per engagement. Of course you already know this, but it can't hurt to re-state this.
 
 This means that we highly recommend to:
-* Create and destroy a RedELK installation per engagement. RedELK does allow you to define different attack scenario names within a single engagement.
+* Create and destroy a RedELK installation per engagement. RedELK does allow you to define different attack scenario names within a single engagement. This comes very in handy for multi-scenario engagements such as TIBER.
 * Install redirector, teamserver and RedELK components on different systems. You don't want to mix these functionalities.
 * At the start of your red team engagement, deploy new systems used as redirectors, teamservers and as RedELK server.
 * The installation scripts bundled with RedELK are only tested on new (vanilla) systems.
