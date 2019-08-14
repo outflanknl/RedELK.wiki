@@ -1,6 +1,6 @@
 * [Introduction](https://github.com/outflanknl/RedELK/wiki)
 * [Recommendations and system requirements](https://github.com/outflanknl/RedELK/wiki/Recommendations-and-systems-requirements)
-* [Installation](https://github.com/outflanknl/RedELK/wiki/Installation)
+* [Installation and configuration](https://github.com/outflanknl/RedELK/wiki/Installation)
   * [Generating keys and packages ](https://github.com/outflanknl/RedELK/wiki/Generating-keys-and-packages)
   * [Redirector installation](https://github.com/outflanknl/RedELK/wiki/Redirector-installation)
   * [Teamserver installation](https://github.com/outflanknl/RedELK/wiki/Teamserver-installation)
