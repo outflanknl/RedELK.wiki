@@ -1,7 +1,7 @@
 ## Installation ##
 Copy and extract elkserver.tgz on your RedELK server as part of your red team infra deployment procedures.
 
-Run: `install-teamserver.sh` (no parameters required)
+Run: `install-elkserver.sh` (no parameters required)
 
 This script will set the timezone (default Europe/Amsterdam but you can change this inside the script), install logstash, elasticsearch, kibana and dependencies, install required certificates, deploy the logstash configuration and required custom ruby enrichment scripts, download GeoIP databases, install Nginx, configure Nginx, create a local user 'redelk' with the earlier generated SSH keys, install the script for rsyncing of remote logs on teamservers, install the script used for creating of thumbnails of screenshots, install the RedELK configuration files, install crontab file for RedELK tasks, install GeoIP elasticsearch plugins and adjust the template, install the python enrichment scripts, and finally install the python blue team detection scripts.
 
