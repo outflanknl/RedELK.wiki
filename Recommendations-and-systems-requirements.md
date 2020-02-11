@@ -20,7 +20,7 @@ Besides the installation on the central RedELK system, you also need to run inst
 ## Supported red team tools
 
 RedELK currently supports:
-- Cobalt Strike teamservers
-- HAProxy for HTTP(S) redirector only at this moment. We are working on support for Apache and Nginx.
+- Cobalt Strike teamservers. We are working on other C2 frameworks like FactionC2, Covenant and Empire.
+- HAProxy and Apache for HTTP(S) redirectors at this moment. We are working on support Nginx.
 
-You can find an example HAProxy config in the [Redirector installation section](https://github.com/outflanknl/RedELK/wiki/Redirector-installation)
+Important: RedELk requires modified logging of the defaults of your redirector tech in order to get more and relevant info. You can find an example configuration files in the [Redirector installation section](https://github.com/outflanknl/RedELK/wiki/Redirector-installation) and in the [example-data-and-configs folder](https://github.com/outflanknl/RedELK/tree/master/example-data-and-configs)
