@@ -1,6 +1,7 @@
-**CURRENTLY ONLY SUPPORT FOR HAPROXY SERVERS**
+**RedELK CURRENTLY SUPPORTS HAPROXY AND APACHE REDIRECTORS**
 
-Copy and extract redirs.tgz on your redirector as part of your red team infra deployment procedures.
+
+Copy and extract the redirs.tgz you generated in the previous step on your redirector as part of your red team infra deployment procedures.
 Run: `install-redir.sh $FilebeatID $ScenarioName $IP/DNS:PORT`
 
  - $FilebeatID is the identifier of this redirector within filebeat.
@@ -9,84 +10,41 @@ Run: `install-redir.sh $FilebeatID $ScenarioName $IP/DNS:PORT`
  - $IP/DNS:PORT is the IP or DNS name and port where filebeat
    logs are shipped to, this would be the IP/DNS of your RedELK server. Even if you use the default port (TCP/5044) you need to provide this as a parameter.
 
-This script will set the timezone (default Europe/Amsterdam but you can change this inside the script), install filebeat and dependencies, install required certificates, adjust the filebeat configuration and start filebeat.
+This script will set the timezone install filebeat and dependencies, install the required certificates, adjust the filebeat configuration and start filebeat.
+
+By default Filebeat on the redirector will look at the log file locations ```/var/log/haproxy.log``` for HAProxy and ```/var/log/apache2/access-redelk.log``` for Apache. You can change these manually in the filebeat config file.
+
+The applications used for redirection still need manual tuning in order to get the most out of them. This is done differently for Apache and for HAProxy. Details of each can be found below, and example configuration files are shipped with the RedELK package in the [example-data-and-configs folder](https://github.com/outflanknl/RedELK/tree/master/example-data-and-configs)
+
+# Apache specifics #
+RedELK requires:
+1. Enabling of Apache specific modules. Run ```a2enmod rewrite proxy proxy_http proxy_connect ssl proxy_html deflate headers``` to do so.
+2. modification to the default Apache configuration in order to log more details. Most importantly are the 'LogFormat' and 'CustomLog' directives:
+* ```LogFormat "%t %{hostname}e apache[%P]: frontend:%{frontend_name}e/%A:%{local}p backend:%{backend_name}e client:%h:%{remote}p xforwardedfor:%{X-Forwarded-For}i headers:{%{User-Agent}i|%{Host}i|%{X-Forwarded-For}i|%{X-Forwarded-Proto}i|%{X-Host}i|%{Forwarded}i|%{Via}i|} statuscode:%s request:%r" redelklogformat ```
+* ```CustomLog ${APACHE_LOG_DIR}/access-redelk.log redelklogformat ```
+
+An example Apache config file can be found [here](https://github.com/outflanknl/RedELK/blob/master/example-data-and-configs/Apache/redelk-redir-apache.conf)
+
+
+
 
 # HAProxy specifics #
-RedELK requires a modification to the default haproxy configuration in order to log more details.
+RedELK requires a modification to the default HAProxy configuration in order to log more details.
 
 In the 'defaults' section:
 ```
-log-format frontend:%f/%H/%fi:%fp\ backend:%b\ client:%ci:%cp\ GMT:%T\ useragent:%[capture.req.hdr(1)]\ body:%[capture.req.hdr(0)]\ request:%r
+log-format "GMT:%T frontend:%f/%H/%fi:%fp backend:%b client:%ci:%cp xforwardedfor:%[capture.req.hdr(3)] headers:%hr statuscode:%ST request:%r"
 ```
-At 'frontend' section:
+At each relevant 'frontend' section:
 ```
-declare capture request len 40000
-http-request capture req.body id 0
-capture request header User-Agent len 512
+ declare capture request len 40000
+ capture request header User-Agent len 512
+ capture request header Host len 512
+ capture request header X-Forwarded-For len 512
+ capture request header X-Forwarded-Proto len 512
+ capture request header X-Host len 512
+ capture request header Forwarded len 512
+ capture request header Via len 512
 ```
 
-## Example HAProxy config file ##
-The config below is a working example for HAProxy. This works with the default Cobalt Strike profile.
-
-```global
-  log 127.0.0.1 local2 debug
-  maxconn 2000
-  user haproxy
-  group haproxy
-
-defaults
-  log     global
-  mode    http
-  option  httplog
-  option  dontlognull
-  retries 3
-  option redispatch
-  timeout connect  5000
-  timeout client  10000
-  timeout server  10000
-  log-format frontend:%f/%H/%fi:%fp\ backend:%b\ client:%ci:%cp\ GMT:%T\ useragent:%[capture.req.hdr(1)]\ body:%[capture.req.hdr(0)]\ request:%r
-
-frontend www-https
-  option http-buffer-request
-  declare capture request len 40000
-  http-request capture req.body id 0
-  capture request header User-Agent len 512
-  log /dev/log local2 debug
-  bind :::443 v4v6 ssl crt /etc/letsencrypt/live/haproxy.pem 
-  reqadd X-Forwarded-Proto:\ https
-  acl path_cs path -m beg /dpixel
-  acl path_cs path -m beg /submit.php
-  acl path_cs path_reg  ^/[0-z][0-z][0-z][0-z]$ 
-  use_backend cobaltstrike-https if path_cs
-  default_backend www-decoy
-  timeout client 1m
-
-frontend www-http
-  mode http
-  option http-buffer-request
-  declare capture request len 40000
-  http-request capture req.body id 0
-  capture request header User-Agent len 512
-  log /dev/log local2 debug
-  bind :::80 v4v6
-  reqadd X-Forwarded-Proto:\ http
-  acl path_cs path -m beg /dpixel
-  acl path_cs path -m beg /submit.php
-  acl path_cs path_reg  ^/[0-z][0-z][0-z][0-z]$ 
-  use_backend cobaltstrike-http if path_cs
-  default_backend www-decoy
-  timeout client 1m
-
-backend www-decoy
-  mode http
-  http-request set-header Host localhost
-  server localhost localhost:80
-
-backend cobaltstrike-https
-  option forwardfor
-  server teamserver ${FQDNteamserver}:443 check ssl verify none
-
-backend cobaltstrike-http
-  option forwardfor
-  server teamserver ${FQDNteamserver}:80
-```
+An example HAProxy config file can be found [here](https://github.com/outflanknl/RedELK/blob/master/example-data-and-configs/HAProxy/haproxy.cfg)
