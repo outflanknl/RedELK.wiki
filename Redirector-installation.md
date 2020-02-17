@@ -10,6 +10,8 @@ Run: `install-redir.sh $FilebeatID $ScenarioName $IP/DNS:PORT`
  - $IP/DNS:PORT is the IP or DNS name and port where filebeat
    logs are shipped to, this would be the IP/DNS of your RedELK server. Even if you use the default port (TCP/5044) you need to provide this as a parameter.
 
+See **[Naming requirements](https://github.com/outflanknl/RedELK/wiki/Naming-requirements-within-RedELK)** for detailed info on naming requirements.
+
 This script will set the timezone install filebeat and dependencies, install the required certificates, adjust the filebeat configuration and start filebeat.
 
 By default Filebeat on the redirector will look at the log file locations ```/var/log/haproxy.log``` for HAProxy and ```/var/log/apache2/access-redelk.log``` for Apache. You can change these manually in the filebeat config file.
