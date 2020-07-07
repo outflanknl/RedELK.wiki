@@ -12,7 +12,9 @@ This means that we highly recommend to:
 ## HW and SW specs
 The main RedELK component needs to be installed on a dedicated system. Ubuntu 16.04 and 18.04 were tested for this. If you are using a non-APT based Linux system the install script will fail 100% sure.
 
-For the main RedELK server we recommend at least dual core and at least 8GB ram. Also very important: the RedELK server needs to have a TCP port reachable for the redirs and teamservers.
+For the main RedELK server we recommend at least dual core and at least 8GB ram. Depending on the size of your operation and the amount of downloads that you do you really want sufficient disk size. Disk is cheap, so don't go less than 30GB anyway.
+
+The RedELK server needs to have a TCP port reachable for the redirs and teamservers.
 
 Besides the installation on the central RedELK system, you also need to run installers on your teamservers and on your redirectors. The footprint on the redirectors as well as the teamservers is insignificant. They only run filebeat to monitor the relevant logs and forward them to your RedELK system, and some local periodic shell scripts.
 
