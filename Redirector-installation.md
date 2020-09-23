@@ -14,9 +14,7 @@ See **[Naming requirements](https://github.com/outflanknl/RedELK/wiki/Naming-req
 
 This script will set the timezone install filebeat and dependencies, install the required certificates, adjust the filebeat configuration and start filebeat.
 
-By default Filebeat on the redirector will look at the log file locations ```/var/log/haproxy.log``` for HAProxy and ```/var/log/apache2/access-redelk.log``` for Apache. You can change these manually in the filebeat config file.
-
-The applications used for redirection still need manual tuning in order to get the most out of them. This is done differently for Apache and for HAProxy. Details of each can be found below, and example configuration files are shipped with the RedELK package in the [example-data-and-configs folder](https://github.com/outflanknl/RedELK/tree/master/example-data-and-configs)
+The applications used for redirection still need manual tuning in order to get the most out of them. This is done differently for Apache, Nginx and HAProxy. Details of each can be found below, and example configuration files are shipped with the RedELK package in the [example-data-and-configs folder](https://github.com/outflanknl/RedELK/tree/master/example-data-and-configs)
 
 # Apache specifics #
 RedELK requires:
@@ -26,6 +24,8 @@ RedELK requires:
 * ```CustomLog ${APACHE_LOG_DIR}/access-redelk.log redelklogformat ```
 
 An example Apache config file can be found [here](https://github.com/outflanknl/RedELK/blob/master/example-data-and-configs/Apache/redelk-redir-apache.conf)
+
+By default Filebeat on the redirector will look at the log file ```/var/log/apache2/access-redelk.log```. You can change these manually in the filebeat config file.
 
 
 
@@ -49,4 +49,16 @@ At each relevant 'frontend' section:
  capture request header Via len 512
 ```
 
+By default Filebeat on the redirector will look at the log file ```/var/log/haproxy.log```. You can change these manually in the filebeat config file.
+
+
 An example HAProxy config file can be found [here](https://github.com/outflanknl/RedELK/blob/master/example-data-and-configs/HAProxy/haproxy.cfg)
+
+
+# Nginx specifics #
+RedELK requires a modification to the default Nginx configuration in order to log more details.
+
+An example HAProxy config file can be found [here](https://github.com/outflanknl/RedELK/blob/master/example-data-and-configs/nginx/redelk-redir-nginx.conf)
+
+By default Filebeat on the redirector will look at the log file locations ```/var/log/nginx/access-redelk.log```. You can change these manually in the filebeat config file.
+
