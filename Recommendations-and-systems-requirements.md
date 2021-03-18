@@ -14,4 +14,4 @@ RedELK consists of three components: the dedicated RedELK, installer for redirec
 * **Overall**: only apt based systems are supported
 * **RedELK server**: use a dedicated system with at least 8GB, ideally 16GB of ram. CPU power is less relevant. Disk space is cheap, so go for at least 30GB. The RedELK server needs to have a TCP port reachable for the redirs and teamservers for inbound filebeat traffic.
 * **redirector**: insignificant memory and disk - only filebeat is installed.
-* **C2 server**: insignificant memory and disk. RedELK server needs to be able to setup an ssh/rsync connection to your C2server. 
+* **C2 server**: insignificant memory and disk. RedELK server needs to be able to setup a ssh/rsync connection to your C2server. 
