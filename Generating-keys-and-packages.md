@@ -1,5 +1,7 @@
 This step generates TLS key pairs. This is used for encrypting the filebeat traffic between redirectors/teamservers and the RedELK server.
 
+It can be run on any unix based system. But it makes sense completely sense to run this from your dedicated RedELK system.
+
 # In short
 1. modify `./certs/config.cnf`
 2. run `initial-setup.sh ./certs/config.cnf`
