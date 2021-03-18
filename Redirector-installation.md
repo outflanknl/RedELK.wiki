@@ -1,6 +1,9 @@
-**RedELK CURRENTLY SUPPORTS HAPROXY AND APACHE REDIRECTORS**
+# In short
+1. extract `redirs.tgz`
+2. Run: `install-redir.sh $FilebeatID $ScenarioName $IP/DNS:PORT`
+3. Modify the logging format of your reverse proxy
 
-
+# In detail
 Copy and extract the redirs.tgz you generated in the previous step on your redirector as part of your red team infra deployment procedures.
 Run: `install-redir.sh $FilebeatID $ScenarioName $IP/DNS:PORT`
 
@@ -10,11 +13,12 @@ Run: `install-redir.sh $FilebeatID $ScenarioName $IP/DNS:PORT`
  - $IP/DNS:PORT is the IP or DNS name and port where filebeat
    logs are shipped to, this would be the IP/DNS of your RedELK server. Even if you use the default port (TCP/5044) you need to provide this as a parameter.
 
-See **[Naming requirements](https://github.com/outflanknl/RedELK/wiki/Naming-requirements-within-RedELK)** for detailed info on naming requirements.
-
-This script will set the timezone install filebeat and dependencies, install the required certificates, adjust the filebeat configuration and start filebeat.
+This script will set install filebeat and dependencies, install the required certificates, adjust the filebeat configuration and start filebeat.
 
 The applications used for redirection still need manual tuning in order to get the most out of them. This is done differently for Apache, Nginx and HAProxy. Details of each can be found below, and example configuration files are shipped with the RedELK package in the [example-data-and-configs folder](https://github.com/outflanknl/RedELK/tree/master/example-data-and-configs)
+
+See **[Naming requirements](https://github.com/outflanknl/RedELK/wiki/Naming-requirements-within-RedELK)** for detailed info on naming requirements.
+
 
 # Apache specifics #
 RedELK requires:
