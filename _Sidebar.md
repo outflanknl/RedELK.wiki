@@ -13,4 +13,4 @@
 * [Under the hood](https://github.com/outflanknl/RedELK/wiki/Under-the-hood)
   * [Scripts](https://github.com/outflanknl/RedELK/wiki/Scripts)
   * [Logs](https://github.com/outflanknl/RedELK/wiki/Logs)
-  * [ES field names](https://github.com/outflanknl/RedELK/blob/master/example-data-and-configs/RedELKFieldnames.md)
+  * [ES field names](https://github.com/outflanknl/RedELK/blob/master/example-data-and-configs/RedELKFieldnamesV2.md)
