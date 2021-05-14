@@ -11,6 +11,7 @@
 Copy and extract elkserver.tgz on your RedELK server as part of your red team infra deployment procedures.
 
 Modify `mounts/redelk-config/etc/redelk/config.json` to include:
+* `loglevel` option to define the logging level for the daemon (possible options: `CRITICAL`, `ERROR`, `WARNING`, `INFO`, `DEBUG` - Default: `WARNING`)
 * `redelkserver_letsencrypt` options if you want to use certbot certificates for your Kibana interface.
 * `notifications` options for delivering notifications such as SMTP details
 * `alarms` options to enable which alarms you want
