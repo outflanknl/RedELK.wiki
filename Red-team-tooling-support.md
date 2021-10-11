@@ -4,7 +4,7 @@ RedELK currently supports:
 | C2 framework   | Level of support |
 | -------------- |:---------------:| 
 | Cobalt Strike  | full support (logs, keystrokes, screenshots, etc) | 
-| PSEmpire      | Basic support (logs). Working on keystrokes, screenshots, etc      |
+| PoshC2      | Basic support (logs). Working on keystrokes, screenshots, etc      |
 | Covenant | in development      |
 | Mythic C2 | in development      |
 
