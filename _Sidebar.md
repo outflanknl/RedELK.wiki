@@ -5,7 +5,7 @@
   * [Naming requirements](https://github.com/outflanknl/RedELK/wiki/Naming-requirements-within-RedELK)
   * [Generating keys and packages](https://github.com/outflanknl/RedELK/wiki/Generating-keys-and-packages)
   * [Redirector installation](https://github.com/outflanknl/RedELK/wiki/Redirector-installation)
-  * [Teamserver installation](https://github.com/outflanknl/RedELK/wiki/Teamserver-installation)
+  * [Teamserver installation](https://github.com/outflanknl/RedELK/wiki/C2-server-installation)
   * [RedELK installation](https://github.com/outflanknl/RedELK/wiki/RedELK-installation)
 * [Usage](https://github.com/outflanknl/RedELK/wiki/Usage)
   * [Red team operations overview](https://github.com/outflanknl/RedELK/wiki/Red-team-operations-overview)
