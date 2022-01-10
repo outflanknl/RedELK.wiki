@@ -1,6 +1,6 @@
 * [Introduction](https://github.com/outflanknl/RedELK/wiki)
 * [Recommendations and system requirements](https://github.com/outflanknl/RedELK/wiki/Recommendations-and-systems-requirements)
-* [Supported RT tooling](https://github.com/outflanknl/RedELK/wiki/Red-team-tooling-support)
+* [Supported RT tooling - and how to add your own C2](https://github.com/outflanknl/RedELK/wiki/Red-team-tooling-support)
 * [Installation and configuration](https://github.com/outflanknl/RedELK/wiki/Installation)
   * [Naming requirements](https://github.com/outflanknl/RedELK/wiki/Naming-requirements-within-RedELK)
   * [Generating keys and packages](https://github.com/outflanknl/RedELK/wiki/Generating-keys-and-packages)
