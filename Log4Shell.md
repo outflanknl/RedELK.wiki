@@ -3,14 +3,14 @@ RedELK prior to v2 beta 5 is vulnerable to Log4Shell. This is because:
 *  Logstash prior to version 7.16.3 is vulnerable. 
 *  Neo4j mage prior to 4.2 is vulnerable 
 
-Other components are either not vulnerable or implemented in such a way that they are not exploitable. Well, at least that is what we think after a quick review. The result of the review was either way that we should upgrade, so that is what we did.
+Other components are either not vulnerable or implemented in such a way that they are not exploitable. Well, at least that is what we think after a quick review. The result of the review was either way that we should upgrade, so that is what we did. You can track our discussion on this topic [here](https://github.com/outflanknl/RedELK/issues/217).
 
-** Immediate mitigating measure ** is to disable Logstash on your RedELK server. This way, no new data will come to your RedELK server.
+**Immediate mitigating measure** is to disable Logstash on your RedELK server. This way, no new data will come to your RedELK server.
 
-** Long term solutions** are twofold: new installation (preferred) and upgrade (not preferred and not thoroughly tested).
+**Long term solutions** are twofold: new installation (preferred) and upgrade (not preferred and not thoroughly tested).
 
 ## 1 - preferred - New installation
-The preferred way is to nuke your RedELK install and install at least version v2.0.00beta5.
+The preferred way is to nuke your RedELK install and install at least version [v2.0.0.0beta5](https://github.com/outflanknl/RedELK/releases).
 
 ## 2 - less preferred - upgrade your existing install
 
