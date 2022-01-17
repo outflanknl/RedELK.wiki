@@ -27,7 +27,7 @@ On your elkserver:
 * Set docker-compose to the "limited" RedELK option: ``rm docker-compose.yml && ln -s redelk-limited.yml docker-compose.yml``
 * run ``docker-compose up -d``
 * Wait several minutes for docker-compose to complete. Than wait another few before all the images are properly started.
-* Browse to your Kibana RedELK interface. This should work. If not, wait some more and maybe check the docker logs. You can safely ignore the ``https://redelky`` error.
+* Browse to your Kibana RedELK interface. This should work. If not, wait some more and maybe check the docker logs. You can safely ignore the ``https://redelkurl`` error.
 
 On all your c2 servers and redirectors:
 * Make a backup of your filebeat config: ``cp /etc/filebeat/filebeat.yml /etc/filebeat/filebeat.yml.backupredelkupgrade``
