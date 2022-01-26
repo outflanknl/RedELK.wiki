@@ -1,6 +1,6 @@
 **First time login**
 
-Browse to your RedELK server's IP address and login with the credentials from Nginx (default is redelk:redelk). You are now in a Kibana interface.
+Browse to your RedELK server's IP address and login with the credentials presented at the end of the redelk server installer. These are also listed in the docker .env file. You are now in a Kibana interface.
 
 There are probably two things you want to do here: look at dashboards, or look and search the data in more detail. You can switch between those views using the buttons on the left bar (default Kibana functionality).
 
