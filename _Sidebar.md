@@ -7,7 +7,7 @@
   * [Generating keys and packages](https://github.com/outflanknl/RedELK/wiki/Generating-keys-and-packages)
   * [Redirector installation](https://github.com/outflanknl/RedELK/wiki/Redirector-installation)
   * [C2 server installation](https://github.com/outflanknl/RedELK/wiki/C2-server-installation)
-  * [RedELK server installation](https://github.com/outflanknl/RedELK/wiki/RedELK-installation)
+  * [RedELK server installation](https://github.com/outflanknl/RedELK/wiki/RedELK-server-installation)
 * [Usage](https://github.com/outflanknl/RedELK/wiki/Usage)
   * [Red team operations overview](https://github.com/outflanknl/RedELK/wiki/Red-team-operations-overview)
   * [Blue team detection](https://github.com/outflanknl/RedELK/wiki/Blue-team-detection)
