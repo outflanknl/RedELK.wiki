@@ -19,7 +19,7 @@
 * `notifications` settings for notification delivery. You will need to enable the module you want to use. By default none is enabled.
   * `email`: notifications via email. All fields are required.
   * `msteams`: notifications via Microsoft teams. All fields are required.
-  * `slack`: notifications via Slack. All fields are required.
+  * `slack`: notifications via Slack. Insert the webhook url you want to use. More info on configuring Slack webhooks [here](https://slack.com/help/articles/115005265063-Incoming-webhooks-for-Slack)
 * `alarms` settings for which alarms RedELK should perform.
   * `alarm_dummy`: only used for testing purposes, probably no need to enable.
   * `alarm_filehash`: alarms SHA/MD5 hashes of your uploaded files that are also found on VirusTotal, IBM X-Force and/or Hybrid Analyses. Requires API key per provider. If you leave the API key empty the check is not performed.
