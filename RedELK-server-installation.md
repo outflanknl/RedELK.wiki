@@ -60,7 +60,7 @@ You are not done yet. You need to manually enter the details of your C2 servers 
 - `known_sandboxes.conf`: beacon characteristics of known AV sandbox systems. One per line. Including data here here will set a tag for applicable records in the rtops-* index. This is not really relevant anymore as more and more sandboxes have fully random names.
 - `redteamdomains.conf` : list of domains as used by your offensive infrastructure. As there is no alarm coded yet to check this, there is no need to edit this file.
 
-**API and rate limit info third party security providers**:
+## API and rate limit info third party security providers
 | provider | Rate limit | API supports bundling requests | Links with info |
 |---|---|---|---|
 | OTX | 10k/hour with api key | No bundling | https://otx.alienvault.com/api, https://cybersecurity.att.com/blogs/security-essentials/the-upgraded-alienvault-otx-api-ways-to-score-swag |
