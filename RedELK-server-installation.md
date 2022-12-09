@@ -59,3 +59,15 @@ You are not done yet. You need to manually enter the details of your C2 servers 
 - `torexitnodes.conf`: auto-updated list of known TOR exit node IP addresses.
 - `known_sandboxes.conf`: beacon characteristics of known AV sandbox systems. One per line. Including data here here will set a tag for applicable records in the rtops-* index. This is not really relevant anymore as more and more sandboxes have fully random names.
 - `redteamdomains.conf` : list of domains as used by your offensive infrastructure. As there is no alarm coded yet to check this, there is no need to edit this file.
+
+**API and rate limit info third party security providers**:
+| provider | Rate limit | API supports bundling requests | Links with info |
+|---|---|---|---|
+| OTX | 10k/hour with api key | No bundling | https://otx.alienvault.com/api, https://cybersecurity.att.com/blogs/security-essentials/the-upgraded-alienvault-otx-api-ways-to-score-swag |
+| IBM free tier | 5k/month and 3000/minute | No bundling | https://exchange.xforce.ibmcloud.com/faq#tiers_of_usage, https://api.xforce.ibmcloud.com/doc/#/Malware/get_malware__filehash_ |
+| IBM paid | goes in batches of 10k/month, prolly about $2k for $10k calls | No Bundling | |
+| VT free | 4/minute and 500/day | No bundling | https://developers.virustotal.com/reference/public-vs-premium-api
+| VT commercial | no limit | No bundling | |
+| Hybrid Analyses | unclear: either 2000/hour with no daily/weekly/monthly limit, or 5/minute and 200/hour| Bundling supported | https://www.hybrid-analysis.com/docs/api/v2#/Search/post_search_hash |
+| Facebook| Unclear 200 per hour |  No bundling (probably) | https://developers.facebook.com/docs/graph-api/overview/rate-limiting, https://developers.facebook.com/docs/threat-exchange/reference/apis/threat-indicators/v15.0 |
+
