@@ -16,7 +16,9 @@ RedELK currently supports:
 | C2 framework   | Level of support |
 | -------------- |:---------------:| 
 | Cobalt Strike  | full support (logs, keystrokes, screenshots, etc) | 
+| Outflank Stage 1 C2 | full support |
 | PoshC2      | Basic support (logs). Working on keystrokes, screenshots, etc      |
+| Sliver | in development |
 | Covenant | in development      |
 | Mythic C2 | in development      |
 
