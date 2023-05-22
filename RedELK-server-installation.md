@@ -56,12 +56,13 @@ Modify `mounts/redelk-config/etc/redelk/config.json` to your liking. Explanation
 | `alarms.alarm_httptraffic`| alarms IP's that aren't listed in any iplist* but access redirector backends named `c2*`.|
 | `alarms.alarm_useragent`| alarms User-Agents that are listed in config file `blacklist_useragents.conf` but access redirector backends named `c2*`.|
 | `alarms.alarm_backendalarm`| alarms any traffic hitting a redirector backend named `*alarm*`.|
+| `enrich` settings for enrichment modules. By default most are enabled. You likely do not need to change anything here. |
 | `enrich.enrich_csbeacon`| enriches rtops data from Cobalt Strike implants. |
 | `enrich.enrich_stage1`| enriches rtops data from Outflank's custom C2 framework.|
 | `enrich.enrich_greynoise`| enriches redirtraffic data with info from Greynoise. If an IP address is listed in Greynoise, this data is added. You can enter your own API key to prevent you from hitting rate limits from a public API key.|
 | `enrich.enrich_tor`| enriches redirtraffic with Tor. If an IP address is a known Tor exit node, this info is added.|
-| `enrich.enrich_iplists`: background RedELK process. Better keep ik enabled.|
-| `enrich.enrich_synciplists`: background RedELK process. Better keep ik enabled.|
+| `enrich.enrich_iplists`| background RedELK process. Better keep ik enabled.|
+| `enrich.enrich_synciplists`| background RedELK process. Better keep ik enabled.|
 | `enrich.enrich_syncdomainslists`|background RedELK process. Better keep ik enabled.|
 | `enrich.enrich_domainscategorization`| enriches domain names with info from domain classifiers. Requires API key from IBM or Virus Total |
 
