@@ -8,7 +8,7 @@ This means that we highly recommend to:
 * The installation scripts bundled with RedELK are not intended to upgrade RedELK. Want a newer version of RedELK: nuke your system, git clone latest release and perform a new installation.
 
 
-## HW and SW specs
+## System requirements
 RedELK consists of three components: the dedicated RedELK, installer for redirector and installer for your C2 server. Required specs differ per components.
 
 * **Overall**: only apt based systems are supported
