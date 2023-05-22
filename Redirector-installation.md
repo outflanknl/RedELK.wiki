@@ -7,20 +7,26 @@
 Copy and extract the redirs.tgz you generated in the previous step on your redirector as part of your red team infra deployment procedures.
 Run: `install-redir.sh $FilebeatID $ScenarioName $IP/DNS:PORT`
 
- - $FilebeatID is the identifier of this redirector within filebeat.
- - $ScenarioName is the name of the attack scenario this redirector is
+ - `$FilebeatID` is the identifier of this redirector within filebeat.
+ - `$ScenarioName` is the name of the attack scenario this redirector is
    used for.
- - $IP/DNS:PORT is the IP or DNS name and port where filebeat
+ - `$IP/DNS:PORT` is the IP or DNS name and port where filebeat
    logs are shipped to, this would be the IP/DNS of your RedELK server. Even if you use the default port (TCP/5044) you need to provide this as a parameter.
 
 This script will set install filebeat and dependencies, install the required certificates, adjust the filebeat configuration and start filebeat.
 
+# Debugging
+Having issues? Check the following:
+- The installer output in `redelk-install.log`. 
+- Filebeat errors in its log file (`/var/log/filebeat` or `filebeat` mentioned in `/var/log/syslog` depending on your Linux flavour used). You want to make sure it is tracking the right log files. And you want to make sure it can connect to the RedELK server. If no connection is established, this is often due to firewall issues, or due to incorrect SSL parameters given in the `certs/config.cfg` file.
+
+# Modify logging format
 The applications used for redirection still need manual tuning in order to get the most out of them. This is done differently for Apache, Nginx and HAProxy. Details of each can be found below, and example configuration files are shipped with the RedELK package in the [example-data-and-configs folder](https://github.com/outflanknl/RedELK/tree/master/example-data-and-configs)
 
 See **[Naming requirements](https://github.com/outflanknl/RedELK/wiki/Naming-requirements-within-RedELK)** for detailed info on naming requirements.
 
 
-# Apache specifics #
+### Apache specifics
 RedELK requires:
 1. Enabling of Apache specific modules. Run ```a2enmod rewrite proxy proxy_http proxy_connect ssl proxy_html deflate headers``` to do so.
 2. modification to the default Apache configuration in order to log more details. Most importantly are the 'LogFormat' and 'CustomLog' directives:
@@ -31,10 +37,7 @@ An example Apache config file can be found [here](https://github.com/outflanknl/
 
 By default Filebeat on the redirector will look at the log file ```/var/log/apache2/access-redelk.log```. You can change these manually in the filebeat config file.
 
-
-
-
-# HAProxy specifics #
+### HAProxy specifics
 RedELK requires a modification to the default HAProxy configuration in order to log more details.
 
 In the 'defaults' section:
@@ -59,7 +62,7 @@ By default Filebeat on the redirector will look at the log file ```/var/log/hapr
 An example HAProxy config file can be found [here](https://github.com/outflanknl/RedELK/blob/master/example-data-and-configs/HAProxy/haproxy.cfg)
 
 
-# Nginx specifics #
+### Nginx specifics
 RedELK requires a modification to the default Nginx configuration in order to log more details.
 
 An example HAProxy config file can be found [here](https://github.com/outflanknl/RedELK/blob/master/example-data-and-configs/nginx/redelk-redir-nginx.conf)
