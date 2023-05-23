@@ -3,7 +3,7 @@
 2. run `install-elkserver.sh`
 3. Define C2 servers in `mounts/redelk-config/etc/crond.d/redelk`
 4. Use credentials from `redelk_passwords.cfg` to login to RedELK HTTP interface.
-5. Post install configuration
+5. Post install [Configuration](#Configuration)
 
 # In detail
 ## Installation ##
