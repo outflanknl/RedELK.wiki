@@ -26,6 +26,7 @@ Having issues? Check the following:
 - RedELK internal script logs stored in `mount/redelk-logs/*`. All can have valuable info. But check the following first:
   - `mount/redelk-logs/daemon.log` background daemon stuff. You will spot errors in your config here.
   - `mount/redelk-logs/getremotelogs.log` for spotting issues with getting remote files from your C2 servers.
+- Have you been messing with settings and are not sure what is what? Check the `.env` as that contains the relevant settings for docker.
 
 
 ## Configuration
