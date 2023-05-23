@@ -16,6 +16,7 @@
 
 3. Define C2 servers in `mounts/redelk-config/etc/crond.d/redelk`. Make sure to use the correct `$hostname` for the c2 servers. Each should match the $FileBeatID parameter used during installation of the c2 server.
 4. Use the credentials from `redelk_passwords.cfg` to login to the RedELK HTTP interface. This file is a read-only file. If you want to change  the password, check the `.env` file and rebuild containers.
+5. Do post instal Configuration. See the detailed [section below](#Configuration)
 
 ### Debugging
 Having issues? Check the following:
