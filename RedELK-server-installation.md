@@ -58,6 +58,7 @@ Modify `mounts/redelk-config/etc/redelk/config.json` to your liking. Explanation
 | `alarms.alarm_httptraffic`| alarms IP's that aren't listed in any iplist* but access redirector backends named `c2*`.|
 | `alarms.alarm_useragent`| alarms User-Agents that are listed in config file `blacklist_useragents.conf` but access redirector backends named `c2*`.|
 | `alarms.alarm_backendalarm`| alarms any traffic hitting a redirector backend named `*alarm*`.|
+| `alarm_manual`| alarms if a C2 message contains the text `REDELK_ALARM`. This is useful for testing if your alarm setup works. Type `REDELK_ALARM something something` in your C2 either in the `event log` or in the `implant` to test. |
 | `enrich` settings for enrichment modules. By default most are enabled. You likely do not need to change anything here. |
 | `enrich.enrich_csbeacon`| enriches rtops data from Cobalt Strike implants. |
 | `enrich.enrich_stage1`| enriches rtops data from Outflank's custom C2 framework.|
