@@ -51,8 +51,8 @@ Modify `mounts/redelk-config/etc/redelk/config.json` to your liking. Explanation
 | `es_connection` | The ES connection string. Likely no need to change this. |
 | `notifications` settings for notification delivery. You will need to enable the module you want to use. By default none is enabled.|
 | `notifications.email`| Get alarms via email: Set to `enable` and configure all subfields. The names are self-explanatory |
-| `notifications.msteams` | Get alarms via MS Teams: Set to `enable` and enter the Teams Webhook URL. More info on configuring Teams webhooks [here](https://learn.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/add-incoming-webhook#create-an-incoming-webhook-1).` |
-| `notifications.slack` | Get alarms via Slack: Set to `enable` and enter the Slack Webhook URL. More info on configuring Slack webhooks [here](https://slack.com/help/articles/115005265063-Incoming-webhooks-for-Slack)` |
+| `notifications.msteams` | Get alarms via MS Teams: Set to `enable` and enter the Teams Webhook URL. More info on configuring Teams webhooks [here](https://learn.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/add-incoming-webhook#create-an-incoming-webhook-1). |
+| `notifications.slack` | Get alarms via Slack: Set to `enable` and enter the Slack Webhook URL. More info on configuring Slack webhooks [here](https://api.slack.com/messaging/webhooks) |
 | `alarms.alarm_dummy`| only used for testing purposes, probably no need to enable.|
 | `alarms.alarm_filehash`| alarms SHA/MD5 hashes of your uploaded files that are also found on VirusTotal, IBM X-Force and/or Hybrid Analyses. Requires API key per provider. If you leave the API key empty the check is _not_ performed.|
 | `alarms.alarm_httptraffic`| alarms IP's that aren't listed in any iplist* but access redirector backends named `c2*`.|
